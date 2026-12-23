@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #172033;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 24px;
+    background-color: white;
+    border-bottom: 1px solid #dbe2ec;
+}
+
+.logo {
+    color: #1d4ed8;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.navigations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.navigations a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #475569;
+    text-decoration: none;
+}
+
+.navigations a:hover,
+.navigations a.active {
+    background-color: #e8efff;
+    color: #1d4ed8;
+}
+
+.navigations a.active {
+    font-weight: 700;
+}
+
+main {
+    max-width: 1080px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+main h1 {
+    margin-bottom: 16px;
+    font-size: 30px;
+}
+
+.actions-clients {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+    background-color: white;
+    border: 1px solid #dbe2ec;
+    border-radius: 10px;
+}
+
+.actions-clients form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.actions-clients label {
+    flex-basis: 100%;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.actions-clients input,
+.actions-clients button,
+.actions-clients .btn-ajouter {
+    padding: 10px 12px;
+    border: 1px solid #a8b4c4;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.actions-clients input[type="search"] {
+    width: 220px;
+    max-width: 100%;
+}
+
+.actions-clients button {
+    background-color: white;
+    color: #1d4ed8;
+    cursor: pointer;
+}
+
+.actions-clients button:hover {
+    background-color: #e8efff;
+}
+
+.actions-clients .btn-ajouter {
+    border-color: #1d4ed8;
+    background-color: #1d4ed8;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.actions-clients .btn-ajouter:hover {
+    background-color: #1e40af;
+}
+
+:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+.clients-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.clients-table th,
+.clients-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #dbe2ec;
+}
+
+.clients-table th {
+    background-color: #e8efff;
+    color: #1e3a8a;
+}
