@@ -15,7 +15,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
     <title>Kraya</title>
 </head>
 <body>
@@ -34,7 +34,6 @@
 
     <main>
     <h1>Clients</h1>
-    <p>Nombre de clients : <?= count($clients) ?></p>
     <div class="actions-clients">
         <form action="clients.php" method="get">
             <label for="recherche">Nom du client</label>
@@ -55,24 +54,79 @@
             <th>date_permis</th>
             <th>source</th>
             <th>remarque</th>
+            <th>action</th>
         </thead>
         <tbody>
             <?php foreach ($clients as $client): ?>
                 <tr>
-                  <td><?= htmlspecialchars($client['nom'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['prenom'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['telephone'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['ville'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['date_permis'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['source'], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars($client['remarque'], ENT_QUOTES, 'UTF-8') ?></td>
+                  <td><?= htmlspecialchars($client['nom']) ?></td>
+                  <td><?= htmlspecialchars($client['prenom']) ?></td>
+                  <td><?= htmlspecialchars($client['telephone']) ?></td>
+                  <td><?= htmlspecialchars($client['email']) ?></td>
+                  <td><?= htmlspecialchars($client['ville']) ?></td>
+                  <td><?= htmlspecialchars($client['date_permis']) ?></td>
+                  <td><?= htmlspecialchars($client['source']) ?></td>
+                  <td><?= htmlspecialchars($client['remarque']) ?></td>
+                  <td>
+                    <div class="actions">
+                       <button class="mod">Edit</button>
+                       <button class="sup">Delete</button>
+                    </div>
+                  </td>
                 </tr>
-                <?php endforeach; ?>
+            <?php endforeach; ?>
         </tbody>
     </table>
 
-</main>
+    <section class="ajout-client">
+    <h1>Ajouter un client</h1>
 
+    <form action="ajouter-client.php" method="post">
+        <div>
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" minlength="2" maxlength="40" required>
+        </div>
+
+        <div>
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" maxlength="50" required>
+        </div>
+
+        <div>
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone"
+                   pattern="06[0-9]{8}" maxlength="10" placeholder="06XXXXXXXX" required>
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" maxlength="150">
+        </div>
+
+        <div>
+            <label for="ville">Ville</label>
+            <input type="text" id="ville" name="ville" maxlength="50">
+        </div>
+
+        <div>
+            <label for="date_permis">Date du permis</label>
+            <input type="date" id="date_permis" name="date_permis">
+        </div>
+
+        <div>
+            <label for="source">Source</label>
+            <input type="text" id="source" name="source" maxlength="50">
+        </div>
+
+        <div>
+            <label for="remarque">Remarque</label>
+            <textarea id="remarque" name="remarque" rows="3"></textarea>
+        </div>
+
+        <button type="submit">Ajouter</button>
+    </form>
+</section>
+</main>
 </body>
 </html> 
+ 
