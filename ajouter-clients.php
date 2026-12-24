@@ -1,7 +1,65 @@
+<?php
+$erreurs = [];
+if($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    $telephone = trim($_POST['telephone'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $ville = trim($_POST['ville'] ?? '');
+    $date_permis = trim($_POST['date_permis'] ?? '');
+    $source = trim($_POST['source'] ?? '');
+    $remarque = trim($_POST['remarque'] ?? '');
+
+    if(mb_strlen($nom) < 2 || mb_strlen($nom) > 40){
+        $erreurs[] = 'Le nom doit contenir entre 2 et 40 caractères.';
+    }
+    if(empty($prenom) || mb_strlen($prenom) > 50){
+        $erreurs[] = 'Le prénom est obligatoire et limité à 50 caractères.';
+    }
+    if(!filter_var($telephone, FILTER_VALIDATE_REGEXP,[
+        'options' => ['regexp' => '/\A06[0-9]{8}\z/']
+    ])){
+        $erreurs[] = 'Le téléphone doit commencer par 06 et contenir 10 chiffres.';
+    }
+    if(!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) === false){
+        $erreurs[] = 'Saisissez une adresse email valide.';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Kraya</title>
+</head>
+<body>
+    <header>
+        <div>
+            <p class="logo" href="clients.php">KRAYA</p>
+        </div>
+        <div class="navigations">
+            <a href="clients.php" class="active">clients</a>
+            <a href="vehicules.php">Vehicules</a>
+            <a href="reservations.php">Reservations</a>
+            <a href="paiments.php">Paiments</a>
+            <a href="entretiens.php">Entretiens</a>
+        </div>
+    </header>
+<body>
+
 <section class="ajout-client">
     <h1>Ajouter un client</h1>
+    <?php if($erreurs !== []): ?>
+          <ul class="errors">
+            <?php foreach($erreurs as $erreur): ?>
+                <li><?= $erreur?></li>
+            <?php endforeach; ?>
+          </ul>
+          <?php endif; ?>
 
-    <form action="ajouter-client.php" method="post">
+    <form action="ajouter-clients.php" method="post" novalidate>
         <div>
             <label for="nom">Nom</label>
             <input type="text" id="nom" name="nom" minlength="2" maxlength="40" required>
@@ -45,3 +103,6 @@
 
         <button type="submit">Ajouter</button>
     </form>
+
+</body>
+</html> 
