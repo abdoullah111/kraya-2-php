@@ -67,10 +67,10 @@
                   <td><?= htmlspecialchars($client['date_permis']) ?></td>
                   <td><?= htmlspecialchars($client['source']) ?></td>
                   <td><?= htmlspecialchars($client['remarque']) ?></td>
-                  <td>
+                  <td>          
                     <div class="actions">
-                       <button class="mod">Edit</button>
-                       <button class="sup">Delete</button>
+                       <a class="mod" href="modifier-client.php?id=<?= (int)$client['id']?>">Edit</a>
+                       <a class="sup" href="delete-client.php?id=<?= (int)$client['id']?>">Delete</a>
                     </div>
                   </td>
                 </tr>
