@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="navigations">
             <a href="/kraya-php/clients/clients.php">Clients</a>
             <a href="/kraya-php/vehicules/vehicules.php" class="active">Véhicules</a>
-            <a href="/kraya-php/reservations/reservations.php">Réservations</a>
+            <a href="/kraya-php/reservations/reservation.php">Réservations</a>
             <a href="/kraya-php/paiements/paiements.php">Paiements</a>
             <a href="/kraya-php/entretiens/entretiens.php">Entretiens</a>
         </div>
